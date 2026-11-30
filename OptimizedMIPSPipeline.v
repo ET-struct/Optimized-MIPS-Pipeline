@@ -1,6 +1,6 @@
 `timescale 1ns / 1ps
 
-module FullMIPSPipeline(
+module OptimizedMIPSPipeline(
     input wire clk,
     input wire rst
 );
