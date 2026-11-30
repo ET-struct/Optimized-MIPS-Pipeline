@@ -49,4 +49,5 @@ always @(*) begin
             else
                 B_readdata2 = REG[rt];
         end
+end
     endmodule
