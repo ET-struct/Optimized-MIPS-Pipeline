@@ -27,12 +27,22 @@ module regfile(
 end
 
 always @(*) begin
-    if (rst) begin
-        A_readdata1 = 32'd0;
-        B_readdata2 = 32'd0;
-    end else begin
-        A_readdata1 = (rs == 5'd0) ? 32'd0 : REG[rs];
-        B_readdata2 = (rt == 5'd0) ? 32'd0 : REG[rt];
-    end
-end
-endmodule
+        if (rst) begin
+            A_readdata1 = 32'd0;
+            B_readdata2 = 32'd0;
+        end else begin
+            if (rs == 5'd0)
+                A_readdata1 = 32'd0;
+            else if (regwrite && (rd == rs))
+                A_readdata1 = writedata;
+            else
+                A_readdata1 = REG[rs];
+
+            if (rt == 5'd0)
+                B_readdata2 = 32'd0;
+            else if (regwrite && (rd == rt))
+                B_readdata2 = writedata;
+            else
+                B_readdata2 = REG[rt];
+        end
+    endmodule
