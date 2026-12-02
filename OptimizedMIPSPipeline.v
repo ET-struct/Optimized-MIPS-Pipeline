@@ -17,6 +17,7 @@ module OptimizedMIPSPipeline(
     wire [31:0] id_ex_readdat1;
     wire [31:0] id_ex_readdat2;
     wire [31:0] id_ex_sign_ext;
+    wire [4:0]  id_ex_instr_bits_25_21;
     wire [4:0]  id_ex_instr_bits_20_16;
     wire [4:0]  id_ex_instr_bits_15_11;
 
