@@ -44,13 +44,13 @@ The optimized pipeline routes `rs` (`[25:21]`) through `ID/EX` and feeds destina
 ##### Timing and Waveform Diagrams
 
 **Baseline Pipeline (24 Words with Manual NOPs — 22 Cycles)**
-![Baseline Full MIPS Pipeline](LINK_TO_BASELINE_WAVEFORM_IMAGE)
+![Baseline Full MIPS Pipeline](https://github.com/ET-struct/Optimized-MIPS-Pipeline/blob/main/images/FullMIPSPipeline.png)
 
 **Optimized Pipeline (7 Back-to-Back Instructions — 11 Cycles)**
-![Optimized Full MIPS Pipeline](LINK_TO_OPTIMIZED_WAVEFORM_IMAGE)
+![Optimized Full MIPS Pipeline](https://github.com/ET-struct/Optimized-MIPS-Pipeline/blob/main/images/optMIPSpipeline.png)
 
 **Execute Stage Forwarding Detail (`forward_a`, `forward_b`, `alu_in_a`, `forward_b_data`)**
-![Optimized Execute Stage](LINK_TO_EXECUTE_STAGE_WAVEFORM_IMAGE)
+![Optimized Execute Stage](https://github.com/ET-struct/Optimized-MIPS-Pipeline/blob/main/images/optEXECUTEstage.png)
 
 ---
 
@@ -60,12 +60,12 @@ The optimized pipeline routes `rs` (`[25:21]`) through `ID/EX` and feeds destina
 
 | Stage | Files |
 | ------ | ------ |
-| **Top-Level** | **[OptimizedMIPSPipeline.v](LINK_TO_FullMIPSPipeline.v)** *(wired `id_ex_instr_bits_25_21` and `MEM/WB` forwarding ports)* |
+| **Top-Level** | **[OptimizedMIPSPipeline.v](https://github.com/ET-struct/Optimized-MIPS-Pipeline/blob/main/OptimizedMIPSPipeline.v)** *(wired `id_ex_instr_bits_25_21` and `MEM/WB` forwarding ports)* |
 | **IF** | [fetch.v](LINK_TO_fetch.v), [pc.v](LINK_TO_pc.v), [mux.v](LINK_TO_mux.v), [incrementer.v](LINK_TO_incrementer.v), [instrMem.v](LINK_TO_instrMem.v), [ifIdLatch.v](LINK_TO_ifIdLatch.v) |
-| **ID** | **[decode.v](LINK_TO_decode.v)**, [control.v](LINK_TO_control.v), **[regfile.v](LINK_TO_regfile.v)**, [signExtend.v](LINK_TO_signExtend.v), **[idExLatch.v](LINK_TO_idExLatch.v)** |
-| **EX** | **[execute.v](LINK_TO_execute.v)**, **[forwarding_unit.v](LINK_TO_forwarding_unit.v)** *(new)*, [adder.v](LINK_TO_adder.v), [alu.v](LINK_TO_alu.v), [alu_control.v](LINK_TO_alu_control.v), [top_mux.v](LINK_TO_top_mux.v), [bottom_mux.v](LINK_TO_bottom_mux.v), [ex_mem.v](LINK_TO_ex_mem.v) |
-| **MEM/WB** | [MEMORY.v](LINK_TO_MEMORY.v), [data_memory.v](LINK_TO_data_memory.v), [mem_wb.v](LINK_TO_mem_wb.v), [AND.v](LINK_TO_AND.v), [wb_mux.v](LINK_TO_wb_mux.v) |
-| **Test / Init** | [OptimizedMIPSPipelineTB.v](LINK_TO_FullMIPSPipelineTB.v), **[instr.mem](LINK_TO_instr.mem)** *(NOPs removed)*, [data.mem](LINK_TO_data.mem) |
+| **ID** | **[decode.v](https://github.com/ET-struct/Optimized-MIPS-Pipeline/blob/main/Decode%20Stage/decode.v)**, [control.v](https://github.com/ET-struct/Optimized-MIPS-Pipeline/blob/main/Decode%20Stage/control.v), **[regfile.v](https://github.com/ET-struct/Optimized-MIPS-Pipeline/blob/main/Decode%20Stage/regfile.v)**, [signExtend.v](https://github.com/ET-struct/Optimized-MIPS-Pipeline/blob/main/Decode%20Stage/signExtend.v), **[idExLatch.v](https://github.com/ET-struct/Optimized-MIPS-Pipeline/blob/main/Decode%20Stage/idExLatch.v)** |
+| **EX** | **[execute.v](https://github.com/ET-struct/Optimized-MIPS-Pipeline/blob/main/Execute%20Stage/execute.v)**, **[forwarding_unit.v](https://github.com/ET-struct/Optimized-MIPS-Pipeline/blob/main/Execute%20Stage/forwarding_stage.v)** *(new)*, [adder.v](https://github.com/ET-struct/Optimized-MIPS-Pipeline/blob/main/Execute%20Stage/adder.v), [alu.v](https://github.com/ET-struct/Optimized-MIPS-Pipeline/blob/main/Execute%20Stage/alu.v), [alu_control.v](https://github.com/ET-struct/Optimized-MIPS-Pipeline/blob/main/Execute%20Stage/alu_control.v), [top_mux.v](https://github.com/ET-struct/Optimized-MIPS-Pipeline/blob/main/Execute%20Stage/top_mux.v), [bottom_mux.v](https://github.com/ET-struct/Optimized-MIPS-Pipeline/blob/main/Execute%20Stage/bottom_mux.v), [ex_mem.v](https://github.com/ET-struct/Optimized-MIPS-Pipeline/blob/main/Execute%20Stage/ex_mem.v) |
+| **MEM/WB** | [MEMORY.v](https://github.com/ET-struct/Optimized-MIPS-Pipeline/blob/main/Memory%20and%20Writeback%20Stages/MEMORY.v), [data_memory.v](https://github.com/ET-struct/Optimized-MIPS-Pipeline/blob/main/Memory%20and%20Writeback%20Stages/data_memory.v), [mem_wb.v](https://github.com/ET-struct/Optimized-MIPS-Pipeline/blob/main/Memory%20and%20Writeback%20Stages/mem_wb.v), [AND.v](https://github.com/ET-struct/Optimized-MIPS-Pipeline/blob/main/Memory%20and%20Writeback%20Stages/AND.v), [wb_mux.v](https://github.com/ET-struct/Optimized-MIPS-Pipeline/blob/main/Memory%20and%20Writeback%20Stages/wb_mux.v) |
+| **Test / Init** | [OptimizedMIPSPipelineTB.v](https://github.com/ET-struct/Optimized-MIPS-Pipeline/blob/main/OptimizedMIPSPipelineTB.v), **[instr.mem](https://github.com/ET-struct/Optimized-MIPS-Pipeline/blob/main/instr.mem)** *(NOPs removed)*, [data.mem](https://github.com/ET-struct/Optimized-MIPS-Pipeline/blob/main/data.mem) |
 
 ##### Key Optimization Details
 * **Forwarding Priority (`forwarding_unit.v`):** Evaluates `EX/MEM` before `MEM/WB` (`if ... else if ...`) so double data hazards always receive the most recent value, and explicitly blocks forwarding when `rd == 5'd0` to preserve `$zero`.
