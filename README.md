@@ -50,10 +50,10 @@ The optimized pipeline latches `rs` (`[25:21]`) through `ID/EX` and routes desti
 ![Optimized Full MIPS Pipeline](images/optMIPSpipeline.png)
 
 **Test Suite 1 — Execute Stage Forwarding Detail (`forward_a`, `forward_b`, `alu_in_a`, `forward_b_data`)**
-![Optimized Execute Stage](images/ExecuteStage_Optimized.png)
+![Optimized Execute Stage](images/optEXECUTEstage.png)
 
 **Test Suite 2 — Patterson & Hennessy Ch. 4.7 Benchmark (`sub`/`and`/`or`/`add`/`sw` — 9 Cycles)**
-![Ch 4.7 Forwarding Benchmark](images/Ch47_Benchmark.png)
+![Ch 4.7 Forwarding Benchmark](images/CH47_Benchmark.png)
 
 ---
 
