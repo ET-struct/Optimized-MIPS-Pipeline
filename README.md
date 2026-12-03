@@ -129,7 +129,7 @@ Program: `sub $2, $1, $3` → `and $4, $2, $5` → `or $8, $2, $6` → `add $9, 
 │   ├── FullMIPSPipeline.png
 │   ├── optMIPSpipeline.png
 │   ├── ExecuteStage_Optimized.png
-│   └── Ch47_Benchmark.png
+│   └── CH47_Benchmark.png
 ├── IF-Stage/
 │   ├── fetch.v
 │   ├── pc.v
