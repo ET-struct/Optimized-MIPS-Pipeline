@@ -41,9 +41,6 @@ The optimized pipeline latches `rs` (`[25:21]`) through `ID/EX` and routes desti
      +-----------------------------------------------(PCSrc, ex_mem_adder_out)---------+
 ```
 
-##### Modified Pipeline Block Diagram
-![Optimized 5-Stage MIPS Pipeline Block Diagram](images/OptimizedMIPSPipeline_Diagram.png)
-
 ##### Timing and Waveform Diagrams
 
 **Test Suite 1 — Baseline Pipeline (24 Words with Manual NOPs — 22 Cycles)**
